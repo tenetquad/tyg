@@ -15,7 +15,6 @@
                     <a href="{{ route('tyg.development-services') }}"><span>Development</span> Get Built.</a>
                 </div>
             </li>
-            <li><a href="{{ route('tyg.seo-services') }}#packages">Packages</a></li>
             <li><a href="{{ url('/case-studies') }}">Our Work</a></li>
         </ul>
 
@@ -34,15 +33,14 @@
 
         <a href="{{ url('/contact') }}" class="tyg-btn tyg-btn--red tyg-nav__cta" data-magnetic>Let’s Talk</a>
 
-        <button type="button" class="tyg-burger" data-menu-toggle aria-label="Menu"><span></span><span></span></button>
+        <button type="button" class="tyg-burger" data-menu-toggle aria-label="Menu" aria-expanded="false" aria-controls="tyg-mobile-menu"><span></span><span></span></button>
     </nav>
 
-    <div class="tyg-mobile" data-mobile-menu>
-        <a href="{{ route('home') }}">Home</a>
-        <a href="{{ route('tyg.seo-services') }}">SEO Services</a>
-        <a href="{{ route('tyg.branding-services') }}">Branding Services</a>
-        <a href="{{ route('tyg.development-services') }}">Development Services</a>
-        <a href="{{ route('tyg.seo-services') }}#packages">Packages</a>
+    <div class="tyg-mobile" id="tyg-mobile-menu" data-mobile-menu>
+        <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'is-active' : '' }}">Home</a>
+        <a href="{{ route('tyg.seo-services') }}" class="{{ request()->routeIs('tyg.seo-services') ? 'is-active' : '' }}">SEO Services</a>
+        <a href="{{ route('tyg.branding-services') }}" class="{{ request()->routeIs('tyg.branding-services') ? 'is-active' : '' }}">Branding Services</a>
+        <a href="{{ route('tyg.development-services') }}" class="{{ request()->routeIs('tyg.development-services') ? 'is-active' : '' }}">Development Services</a>
         <a href="{{ url('/case-studies') }}">Our Work</a>
         <a href="{{ auth()->check() ? route('user.dashboard') : route('login') }}">{{ auth()->check() ? 'Dashboard' : 'Login' }}</a>
         <a href="{{ url('/contact') }}" class="tyg-btn tyg-btn--red">Let’s Talk</a>

@@ -1,4 +1,18 @@
-{{-- Process tabs + photo panel. Expects: $heading (HTML), $intro, $steps ([title, description, label][]), $imageAlt --}}
+{{-- Process tabs + photo panel (Figma "Powering your growth" frames: one photo per step).
+     Expects: $heading (HTML), $intro, $steps ([title, description, label][]), $imageAlt,
+     $key ('seo' | 'branding' | 'development') — step photos are assets/frontend/tyg/process/{key}-{n}.{jpg|png|webp};
+     a missing photo falls back to the shared seo-process.png so the page never shows a hole. --}}
+@php($key = $key ?? 'seo')
+@php($photo = function (int $n) use ($key) {
+    foreach (['jpg', 'png', 'webp'] as $ext) {
+        $file = "frontend/tyg/process/{$key}-{$n}.{$ext}";
+        if (is_file(base_path('assets/'.$file))) {
+            return asset($file);
+        }
+    }
+
+    return asset('frontend/tyg/seo-process.png');
+})
 <section class="tyg-seoprocess">
     <div class="tyg-container tyg-seoprocess__grid">
         <div>
@@ -14,13 +28,11 @@
             </div>
         </div>
         <div class="tyg-seoprocess__panel" data-tab-panel>
-            <img src="{{ asset('frontend/tyg/seo-process.png') }}" alt="{{ $imageAlt }}" class="tyg-seoprocess__img" loading="lazy">
             @foreach($steps as $i => [$t, $d, $label])
-                <div class="tyg-panel {{ $i === 0 ? 'is-active' : '' }}" data-panel="{{ $i }}">
-                    <span class="tyg-panel__no">0{{ $i + 1 }}</span>
-                    <span class="tyg-panel__label">{{ $label }}</span>
-                    <h3>{{ $t }}</h3>
-                </div>
+                <figure class="tyg-panel {{ $i === 0 ? 'is-active' : '' }}" data-panel="{{ $i }}">
+                    <img src="{{ $photo($i + 1) }}" alt="{{ $imageAlt }} — {{ $t }}" class="tyg-panel__img" loading="{{ $i === 0 ? 'eager' : 'lazy' }}">
+                    <figcaption class="tyg-panel__caption">0{{ $i + 1 }} {{ $label }}: {{ $t }}</figcaption>
+                </figure>
             @endforeach
         </div>
     </div>

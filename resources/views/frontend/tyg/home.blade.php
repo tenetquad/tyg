@@ -5,41 +5,10 @@
 @section('content')
 @php($img = fn ($f) => asset('frontend/tyg/'.$f))
 
-{{-- ============ HERO (Figma node 808-450) ============
-     Centred headline on a soft pink pill, a hand-drawn red orbit and spark marks.
-     Positions are Figma pixels on the 1440 × 800 frame (see .tyg-hv in tyg.css). --}}
-<section class="tyg-hero tyg-hero--home">
-        <div class="tyg-hero__visual" aria-hidden="true">
-            <div class="tyg-hero__pill tyg-hv" style="--x:120;--y:200;--w:1261;--h:427" data-hero-blob></div>
-            <svg class="tyg-hero__orbit tyg-hv" style="--x:40;--y:180;--w:1370;--h:450" viewBox="0 0 1370 450" preserveAspectRatio="none" data-hero-orbit>
-                <ellipse cx="685" cy="236" rx="676" ry="150" transform="rotate(-10 685 236)"/>
-            </svg>
-            <svg class="tyg-hero__sparks tyg-hv" style="--x:1160;--y:155;--w:100;--h:125" viewBox="0 0 100 125" data-hero-sparks>
-                <path d="M18 62 C 14 40, 18 18, 26 6"/><path d="M40 72 C 50 58, 62 48, 78 42"/><path d="M44 96 C 60 98, 76 104, 92 116"/>
-            </svg>
-        </div>
-
-        <div class="tyg-hero__copy">
-            <h1 class="tyg-hero__title">
-                <span class="tyg-line"><span>Visibility &amp; Branding</span></span>
-                <span class="tyg-line"><span>for Business</span></span>
-                <span class="tyg-line tyg-hero__rotator" data-rotator>
-                    <em class="is-on">SEO</em><em>Branding</em><em>Development</em><em>Content</em>
-                </span>
-            </h1>
-            <a href="{{ url('/contact') }}" class="tyg-btn tyg-btn--red tyg-hero__cta" data-hero-fade data-magnetic>Let’s Grow Together</a>
-        </div>
-
-        <div class="tyg-trust tyg-hero__trust" data-hero-fade>
-            <div class="tyg-trust__faces">
-                @foreach(['t01', 't02', 't03', 't04', 't05'] as $a)
-                    <img src="{{ $img('avatars/'.$a.'.png') }}" alt="">
-                @endforeach
-            </div>
-            <p>Trusted by 500+ home<br>service owners</p>
-        </div>
-    @include('frontend.tyg.partials.sections', ['section' => 'marquee'])
-</section>
+@include('frontend.tyg.partials.hero', [
+    'lines' => ['Visibility & Branding', 'for Business'],
+    'words' => ['SEO', 'Branding', 'Development', 'Content'],
+])
 
 {{-- ============ GET KNOWN / FOUND / BUILT ============ --}}
 <section class="tyg-pillars">

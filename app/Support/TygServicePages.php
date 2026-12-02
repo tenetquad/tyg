@@ -50,20 +50,7 @@ class TygServicePages
             'slugs' => self::BRANDING_SLUGS,
             'title' => 'Branding Services',
             'meta' => 'Brand strategy, naming, logo and visual identity services that make your business instantly recognisable. Productized branding with fixed scope and pricing.',
-            'hero' => [
-                'lines' => ['Build a brand', 'people'],
-                'em' => 'Remember',
-                'sub' => 'Strategic branding that builds trust, sets you apart and turns attention into loyal customers.',
-                'cta' => 'Get Started With Branding',
-                'image' => 'svc-branding.png',
-                'alt' => 'Brand guidelines book, business cards and logo mark',
-                'pill' => 'Branding|Identity|Logo|Voice',
-                'chips' => [
-                    ['Build<br>Trust', '<path d="M16 4l10 4v7c0 7-4.5 11-10 13C10.5 26 6 22 6 15V8z"/><path d="M11 16l3.5 3.5L21 12"/>'],
-                    ['Stand Out<br>Instantly', '<path d="M16 3l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L16 21.6l-7.2 3.8 1.4-8.1-5.9-5.7 8.1-1.2z"/>'],
-                    ['Grow Your<br>Business', '<path d="M4 28V20M10 28V16M16 28V12M22 28V6M20 8l4-4 4 4"/>'],
-                ],
-            ],
+            'hero' => ['lines' => ['Build your brand', 'grow your'], 'words' => ['Business']],
             'why' => [
                 'heading' => 'Why branding <em>matters ?</em>',
                 'lead' => 'Strong branding helps your business stand out, build trust, create recognition and attract the right customers.',
@@ -87,7 +74,7 @@ class TygServicePages
             ],
             'cta' => [
                 'heading' => 'Ready to get known ?',
-                'text' => 'Stop blending in with competitors in your industry.<br>Partner with TYG to build a brand your customers recognise, trust and remember.',
+                'text' => 'Stop blending in with competitors in your industry. <br>Partner with TYG to build a brand your customers recognise, trust and remember.',
                 'button' => 'Start Your Branding Project',
             ],
         ];
@@ -100,20 +87,7 @@ class TygServicePages
             'slugs' => self::DEVELOPMENT_SLUGS,
             'title' => 'Development Services',
             'meta' => 'Fast, conversion-focused websites, stores and web apps engineered to rank, scale and sell. Productized web development with fixed scope and pricing.',
-            'hero' => [
-                'lines' => ['Websites built', 'to perform &'],
-                'em' => 'Convert',
-                'sub' => 'Fast, secure and scalable websites, stores and web apps engineered to grow your business.',
-                'cta' => 'Get Started With Development',
-                'image' => 'svc-development.png',
-                'alt' => 'Responsive website shown on a laptop and phone with code editor',
-                'pill' => 'Websites|Stores|Web Apps|APIs',
-                'chips' => [
-                    ['Lightning<br>Fast Sites', '<path d="M18 3L6 18h9l-2 11 12-15h-9z"/>'],
-                    ['Built To<br>Convert', '<circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.5"/>'],
-                    ['Scale With<br>Confidence', '<path d="M4 28V20M10 28V16M16 28V12M22 28V6M20 8l4-4 4 4"/>'],
-                ],
-            ],
+            'hero' => ['lines' => ['We build websites', 'that work &'], 'words' => ['Convert']],
             'why' => [
                 'heading' => 'Why choose our <em>development services?</em>',
                 'lead' => 'Get innovative, scalable and reliable solutions to turn your ideas into powerful digital products.',
@@ -129,15 +103,15 @@ class TygServicePages
                 'intro' => 'A clear, collaborative approach from first idea to a fast, launched product.',
                 'image_alt' => 'Product lead reviewing a website build plan',
                 'steps' => [
-                    ['Understand your business', 'Map your goals, users and the features your site or product needs.', 'Discovery'],
-                    ['Plan & design', 'Turn requirements into sitemaps, wireframes and a polished UI design.', 'Design'],
-                    ['Build & test', 'Develop, integrate and test across devices for speed, security and SEO.', 'Build'],
+                    ['Plan & strategies', 'Map your goals, users and features into a clear sitemap, scope and roadmap.', 'Planning'],
+                    ['Develop & build', 'Design and develop fast, responsive pages and integrations on a scalable stack.', 'Build'],
+                    ['Test & optimise', 'Test across devices and browsers, then tune speed, security and SEO.', 'Quality'],
                     ['Launch & support', 'Go live smoothly, then monitor, maintain and improve after launch.', 'Launch'],
                 ],
             ],
             'cta' => [
                 'heading' => 'Ready to get built ?',
-                'text' => 'Stop losing customers to slow, outdated websites.<br>Partner with TYG to launch a fast, scalable site engineered to convert.',
+                'text' => 'Stop losing customers to slow, outdated websites. <br>Partner with TYG to launch a fast, scalable site engineered to convert.',
                 'button' => 'Start Your Development Project',
             ],
         ];

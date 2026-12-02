@@ -25,7 +25,7 @@
     --bs-primary: #b9342b;
     --bs-primary-rgb: 185, 52, 43;
     --bs-link-color: #b9342b;
-    --bs-body-font-family: 'Poppins', system-ui, sans-serif;
+    --bs-body-font-family: 'Montserrat', sans-serif;
 }
 
 body.tyg-legacy {
@@ -232,3 +232,60 @@ body.tyg-legacy {
 .tyg-legacy .watch_now:hover { color: #8e271f !important; }
 .tyg-legacy .header-area .header__main .main-menu ul li a:hover, .tyg-legacy .header-two-area .header__main .main-menu ul li a:hover { color: #8e271f !important; }
 .tyg-legacy main ~ .container-fluid a:hover, .tyg-legacy main ~ .footer-container a:hover { color: #8e271f !important; }
+body.tyg-legacy .bolder { color: #b9342b !important; }
+body.tyg-legacy .cardmv h2 span { color: #b9342b !important; }
+body.tyg-legacy .missionvision-icon { border-color: rgba(33, 31, 40, .25) !important; color: #b9342b !important; }
+body.tyg-legacy .missionvision-icon > .fa, body.tyg-legacy .missionvision-icon i { color: #b9342b !important; }
+body.tyg-legacy .why-us li::before { color: #b9342b !important; }
+body.tyg-legacy .founder img { border-color: #b9342b !important; }
+body.tyg-legacy .pseo .btn.ghost { color: #8e271f !important; border-color: rgba(33, 31, 40, .25) !important; }
+body.tyg-legacy .pseo .btn.ghost:hover { border-color: #b9342b !important; }
+body.tyg-legacy .pseo .stat .num { color: #b9342b !important; }
+
+/* ---------- Fixes found in the phone review ---------- */
+/* old theme icons carry their blue in fill / stroke attributes */
+.tyg-legacy main svg [fill="#3C72FC" i] { fill: var(--red); }
+.tyg-legacy main svg [stroke="#3C72FC" i] { stroke: var(--red); }
+.tyg-legacy main .col-lg-4 > img { border-color: var(--red) !important; }
+/* home.css underlines every link inside a <footer> */
+.tyg-legacy .tyg-footer a { text-decoration: none; }
+/* dark sections need light headings (cards inside them stay dark-on-light) */
+.tyg-legacy main .secondary-bg .section-header h2 { color: var(--cream) !important; }
+.tyg-legacy main .secondary-bg .section-header p { color: rgba(253, 245, 234, .8); }
+.tyg-legacy main .secondary-bg .section-header h5 { color: #e5675d !important; }
+/* blog photos were stretched to the height of the whole column and spilled over the footer */
+.tyg-legacy main :is(.blog__item, .blog-two__grid-item) .blog__image { aspect-ratio: 16 / 9; overflow: hidden; }
+.tyg-legacy main :is(.blog__item, .blog-two__grid-item) .blog__image img { width: 100%; height: 100%; object-fit: cover; }
+.tyg-legacy .contact__map { margin-bottom: 0; }
+.tyg-legacy .contact__map iframe { display: block; }
+/* blog pager: the inactive pages were white on cream */
+.tyg-legacy main .pegi a {
+    color: var(--ink) !important; background: #fffaf3 !important; border: 1.5px solid var(--ink) !important; border-radius: 10px;
+}
+.tyg-legacy main .pegi a i { color: inherit !important; }
+.tyg-legacy main .pegi a:is(.active, :hover) { color: #fff !important; background: var(--red) !important; }
+/* long emails / URLs wrap instead of widening the page (which pushed the menu button off-screen) */
+.tyg-legacy main :is(h1, h2, h3, h4, h5, p, li, a) { overflow-wrap: break-word; }
+.tyg-legacy .contact-area li > div { min-width: 0; }
+.tyg-legacy .contact-area li h3 a { overflow-wrap: anywhere; }
+
+@media (max-width: 991px) {
+    /* posts first, then the search / category sidebar */
+    .tyg-legacy .blog-single-area .row > .order-2 { order: 0 !important; }
+}
+@media (max-width: 767px) {
+    .tyg-legacy main .pt-120 { padding-top: 64px !important; }
+    .tyg-legacy main .pb-120 { padding-bottom: 64px !important; }
+    .tyg-legacy main > :first-child:not(.banner__inner-page, style, script) { padding-top: 110px !important; }
+    .tyg-legacy .banner__inner-page h2 { font-size: clamp(2rem, 10vw, 3rem) !important; }
+    .tyg-legacy main .container { padding-inline: 16px; }
+    .tyg-legacy .contact-area .contact__left-item { padding: 28px 22px !important; }
+    .tyg-legacy .contact-area li h3 { font-size: 1.1rem; line-height: 1.4; }
+    .tyg-legacy .contact-area form .row > [class*="col-"] { flex: 0 0 100%; max-width: 100%; }
+    .tyg-legacy .contact__map, .tyg-legacy .contact__map iframe { height: 340px !important; }
+    .tyg-legacy main :is(.btn-one, .common-btn) { min-height: 48px; }
+    /* 16px stops iPhones zooming in when a field is focused */
+    .tyg-legacy main :is(input, textarea, select) { font-size: 16px !important; }
+    /* only while open: the closed state hides itself with a negative `right` */
+    .tyg-legacy .cookies-wrapper.show { left: 12px; right: 12px; bottom: 12px; max-width: none; width: auto; }
+}

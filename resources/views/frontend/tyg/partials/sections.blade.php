@@ -27,7 +27,7 @@
     <section class="tyg-results">
         <div class="tyg-container tyg-center">
             <h2 class="tyg-display" data-split>Real growth.<br>Real <em>Result</em></h2>
-            <p class="tyg-lead" data-reveal>A glimpse of the brands we’ve helped grow<br>with content, SEO, and digital marketing.</p>
+            <p class="tyg-lead" data-reveal>A glimpse of the brands we’ve helped grow <br>with content, SEO, and digital marketing.</p>
         </div>
         <div class="tyg-fan" data-fan data-fan-rot="4" data-fan-y="26">
             @foreach($cards as $i => [$logo, $label, $rot])

@@ -5,10 +5,10 @@ body.tyg-auth {
     --green: #d9e6c5; --pink: #fdd9d5;
     --tblr-primary: #b9342b; --tblr-primary-rgb: 185, 52, 43; --tblr-primary-fg: #fff;
     --tblr-link-color: #b9342b; --tblr-link-color-rgb: 185, 52, 43; --tblr-link-hover-color: #8e271f;
-    --tblr-font-sans-serif: 'Poppins', system-ui, sans-serif;
+    --tblr-font-sans-serif: 'Montserrat', sans-serif;
     --tblr-body-color: #211f28; --tblr-body-bg: #fdf5ea; --tblr-border-color: rgba(33, 31, 40, .18);
     position: relative; min-height: 100vh; overflow-x: hidden;
-    background: var(--cream) !important; color: var(--ink); font-family: 'Poppins', system-ui, sans-serif;
+    background: var(--cream) !important; color: var(--ink); font-family: 'Montserrat', sans-serif;
 }
 .tyg-auth__blob { position: fixed; z-index: 0; border-radius: 50%; pointer-events: none; }
 .tyg-auth__blob--green { width: 560px; height: 560px; right: -180px; top: -200px; background: var(--green); }
@@ -60,3 +60,12 @@ body.tyg-auth {
 .tyg-auth a:not(.btn):not(.tyg-auth__logo) { color: var(--red); }
 .tyg-auth .hr-text { color: #6f6a72; }
 .tyg-auth .alert { border-radius: 14px; border: 1.5px solid var(--ink); }
+
+@media (max-width: 575px) {
+    .tyg-auth .card-body { padding: 26px 20px 24px; }
+    .tyg-auth .form-control { font-size: 16px; min-height: 48px; } /* 16px stops iPhone zoom on focus */
+    .tyg-auth .btn[type="submit"] { min-height: 50px; }
+    .tyg-auth #togglePassword { display: grid; place-items: center; min-width: 32px; min-height: 40px; }
+    .tyg-auth__blob--green { width: 320px; height: 320px; right: -130px; top: -140px; }
+    .tyg-auth__blob--pink { width: 210px; height: 210px; left: -90px; bottom: -100px; }
+}

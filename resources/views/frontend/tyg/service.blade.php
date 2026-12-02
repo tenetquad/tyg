@@ -6,40 +6,8 @@
 
 @section('content')
 @php($img = fn ($f) => asset('frontend/tyg/'.$f))
-@php($hero = $page['hero'])
 
-{{-- ============ HERO (same frame + positions as the SEO hero) ============ --}}
-<section class="tyg-hero tyg-hero--seo tyg-hero--svc">
-        <div class="tyg-hero__copy">
-            <h1 class="tyg-hero__title">
-                @foreach($hero['lines'] as $line)
-                    <span class="tyg-line"><span>{{ $line }}</span></span>
-                @endforeach
-                <span class="tyg-line"><span><em>{{ $hero['em'] }}</em></span></span>
-            </h1>
-            <p class="tyg-hero__sub" data-hero-fade>{{ $hero['sub'] }}</p>
-            <a href="#packages" class="tyg-btn tyg-btn--red" data-hero-fade data-magnetic>
-                {{ $hero['cta'] }}
-                <svg viewBox="0 0 16 16" width="12" height="12"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-            </a>
-        </div>
-        <div class="tyg-hero__visual">
-            <div class="tyg-hero__blob tyg-hv" style="--x:690;--y:130;--w:600" data-hero-blob></div>
-            <img src="{{ $img($hero['image']) }}" alt="{{ $hero['alt'] }}" class="tyg-hero__chart tyg-svc-hero__img tyg-hv" style="--x:720;--y:150;--w:560" data-hero-laptop>
-            <div class="tyg-searchpill tyg-hv" style="--x:640;--y:150;--w:230" data-chip>
-                <em data-typer="{{ $hero['pill'] }}">{{ explode('|', $hero['pill'])[0] }}</em>
-                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            </div>
-            @foreach($hero['chips'] as $i => [$label, $icon])
-                @php($pos = [['628', '420', '610', '470'], ['1200', '120', '1190', '110'], ['1220', '470', '1200', '520']][$i])
-                <div class="tyg-chip tyg-hv" style="--x:{{ $pos[0] }};--y:{{ $pos[1] }};--mx:{{ $pos[2] }};--my:{{ $pos[3] }}" data-chip>
-                    <svg viewBox="0 0 32 32">{!! $icon !!}</svg>
-                    <span>{!! $label !!}</span>
-                </div>
-            @endforeach
-        </div>
-    @include('frontend.tyg.partials.sections', ['section' => 'marquee'])
-</section>
+@include('frontend.tyg.partials.hero', $page['hero'])
 
 {{-- ============ WHY IT MATTERS ============ --}}
 <section class="tyg-why">
@@ -65,6 +33,7 @@
     'intro' => $page['process']['intro'],
     'steps' => $page['process']['steps'],
     'imageAlt' => $page['process']['image_alt'],
+    'key' => $page['key'],
 ])
 
 @include('frontend.tyg.partials.sections', ['section' => 'results'])
@@ -78,7 +47,7 @@
             <a href="#packages" class="tyg-btn tyg-btn--red tyg-btn--lg" data-magnetic>{{ $page['cta']['button'] }}</a>
             <a href="{{ url('/contact') }}" class="tyg-btn tyg-btn--ghost tyg-btn--lg" data-magnetic>Talk to Our Experts</a>
         </div>
-        <p class="tyg-cta__small" data-reveal>No Long-Term Contracts Required <i>•</i> 24h Kickoff Guarantee <i>•</i> Custom Enterprise Scopes</p>
+        <p class="tyg-cta__small" data-reveal><span>No Long-Term Contracts Required</span> <i>•</i> <span>24h Kickoff Guarantee</span> <i>•</i> <span>Custom Enterprise Scopes</span></p>
     </div>
 </section>
 

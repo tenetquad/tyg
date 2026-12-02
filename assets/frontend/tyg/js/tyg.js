@@ -32,7 +32,7 @@
         const target = document.querySelector(url.hash);
         if (!target) return;
         e.preventDefault();
-        header.classList.remove('menu-open');
+        setMenu(false);
         lenis ? lenis.scrollTo(target, { offset: -90 }) : target.scrollIntoView({ behavior: 'smooth' });
     });
 
@@ -48,7 +48,17 @@
     };
     lenis ? lenis.on('scroll', ({ scroll }) => onScroll(scroll)) : window.addEventListener('scroll', () => onScroll(scrollY), { passive: true });
 
-    $('[data-menu-toggle]')?.addEventListener('click', () => header.classList.toggle('menu-open'));
+    const menuBtn = $('[data-menu-toggle]');
+    const setMenu = (open) => {
+        header.classList.toggle('menu-open', open);
+        menuBtn?.setAttribute('aria-expanded', String(open));
+    };
+    menuBtn?.addEventListener('click', () => setMenu(!header.classList.contains('menu-open')));
+    // Close the menu on an outside tap, Escape, or when search / cart opens over it
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('[data-mobile-menu], [data-menu-toggle]')) setMenu(false);
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
     // Search overlay
     const search = $('[data-search]');
@@ -157,20 +167,21 @@
         const panelsRoot = $('[data-tab-panel]');
         const btns = $$('[data-tab]', tabs);
         let current = 0, timer;
+        // Each step has its own photo: cross-fade to it, with a slight zoom settling into place
         const show = (i) => {
-            if (i === current && panelsRoot.querySelector('.is-active')) {
-                // still animate bars on first run
-            }
             btns.forEach((b, k) => b.classList.toggle('is-active', k === i));
             const panels = $$('[data-panel]', panelsRoot);
             const prev = panels[current], next = panels[i];
-            if (hasGsap && prev !== next) {
-                gsap.to(prev, { autoAlpha: 0, y: -30, duration: .4, ease: 'power2.in', onComplete: () => prev.classList.remove('is-active') });
-            } else if (prev !== next) prev.classList.remove('is-active');
+            if (prev === next) return;
             next.classList.add('is-active');
             if (hasGsap) {
-                gsap.fromTo(next, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: .7, delay: .2, ease: 'power3.out' });
-                gsap.fromTo(panelsRoot, { backgroundColor: ['#ddabec', '#d9e6c5', '#fdd9d5', '#f6d79e'][i] }, { backgroundColor: ['#ddabec', '#d9e6c5', '#fdd9d5', '#f6d79e'][i], duration: .1 });
+                gsap.set(next, { zIndex: 2 });
+                gsap.set(prev, { zIndex: 1 });
+                gsap.fromTo(next, { autoAlpha: 0 }, { autoAlpha: 1, duration: .7, ease: 'power2.out',
+                    onComplete: () => { prev.classList.remove('is-active'); gsap.set(prev, { autoAlpha: 0 }); } });
+                gsap.fromTo($('img', next), { scale: 1.08 }, { scale: 1, duration: 1.2, ease: 'power3.out' });
+            } else {
+                prev.classList.remove('is-active');
             }
             current = i;
         };
@@ -182,22 +193,6 @@
                 if (en.isIntersecting) timer = setInterval(() => show((current + 1) % btns.length), 4000);
             }, { threshold: .4 }).observe(panelsRoot);
         }
-    });
-
-    /* ---------------- Typer (SEO search pill) ---------------- */
-    $$('[data-typer]').forEach((el) => {
-        const words = el.dataset.typer.split('|');
-        let w = 0, c = words[0].length, del = true;
-        const tick = () => {
-            const word = words[w];
-            c += del ? -1 : 1;
-            el.textContent = word.slice(0, c) || ' ';
-            let d = del ? 70 : 120;
-            if (!del && c === word.length) { del = true; d = 1800; }
-            else if (del && c === 0) { del = false; w = (w + 1) % words.length; d = 300; }
-            setTimeout(tick, d);
-        };
-        setTimeout(tick, 2500);
     });
 
     /* ---------------- Hero word rotator ---------------- */
@@ -315,7 +310,9 @@
     });
 
     $$('[data-reveal]').forEach((el) => {
-        gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
+        // fromTo, not from: elements with their own CSS transform transition (buttons, cards) make from()
+        // read a half-transitioned end value and stay offset. Same for packages, reviews and the footer logo below.
+        gsap.fromTo(el, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
     });
 
     // ---- Hero intro
@@ -325,35 +322,17 @@
         tl.from('.tyg-nav', { y: -80, opacity: 0, duration: 1.1 })
           .from('[data-hero-blob]', { scale: 0, duration: 1.6, transformOrigin: '50% 50%' }, '<.1')
           .from('.tyg-hero__title .tyg-line > *', { yPercent: 120, duration: 1.2, stagger: .12 }, '<.2')
-          .from('[data-hero-laptop]', { x: 160, y: 80, rotate: 12, opacity: 0, duration: 1.6 }, '<.1')
-          .from('[data-hero-fade]', { y: 30, opacity: 0, duration: 1, stagger: .1 }, '<.5')
+          // explicit end state: .tyg-btn has its own transform transition, which left a plain .from() stuck at y: 30
+          .fromTo('[data-hero-fade]', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: .1 }, '<.5')
           .from('.tyg-trust__faces img', { scale: 0, duration: .6, stagger: .06, ease: 'back.out(2)' }, '<.2')
-          .from('[data-chip]', { scale: 0, opacity: 0, duration: .9, stagger: .12, ease: 'back.out(1.8)' }, '<')
           .from('.tyg-marquee', { opacity: 0, y: 30, duration: 1 }, '<.2');
 
-        $$('[data-oval]').forEach((o, i) => {
-            const el = $('ellipse', o);
-            const len = el.getTotalLength ? el.getTotalLength() : 600;
-            gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
-            tl.from(o, { opacity: 0, scale: .6, duration: .8, ease: 'back.out(2)' }, 1 + i * .2)
-              .to(el, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, '<');
-            gsap.to(o, { y: i % 2 ? 10 : -10, duration: 2.4 + i * .4, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 2 });
-        });
-
-        // Hand-drawn arrows from the labels to the laptop
-        $$('.tyg-hero__arrows path').forEach((path, i) => {
-            const len = path.getTotalLength();
-            gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
-            tl.to(path, { strokeDashoffset: 0, duration: .7, ease: 'power2.out' }, 1.6 + Math.floor(i / 2) * .22 + (i % 2) * .45);
-        });
-
-        // Home hero: the red orbit draws itself, the sparks pop in, then both idle gently
+        // Banner: the orbit and petals draw themselves; the petals then pulse gently
         const orbit = $('[data-hero-orbit] ellipse');
         if (orbit) {
             const len = orbit.getTotalLength ? orbit.getTotalLength() : 3000;
             gsap.set(orbit, { strokeDasharray: len, strokeDashoffset: len });
             tl.to(orbit, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut' }, .6);
-            gsap.to('[data-hero-orbit]', { rotate: 1.5, duration: 6, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 2.4, transformOrigin: '50% 50%' });
         }
         $$('[data-hero-sparks] path').forEach((p, i) => {
             const len = p.getTotalLength();
@@ -361,18 +340,6 @@
             tl.to(p, { strokeDashoffset: 0, duration: .45, ease: 'power2.out' }, 1.5 + i * .12);
         });
         if ($('[data-hero-sparks]')) gsap.to('[data-hero-sparks]', { scale: 1.08, duration: 1.2, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 2.6, transformOrigin: '20% 80%' });
-
-        // Gentle idle float. The green circle deliberately stays still on scroll.
-        gsap.to('[data-hero-laptop]', { y: -14, rotate: -1.2, duration: 3, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 2 });
-        $$('[data-chip]').forEach((c, i) => gsap.to(c, { y: i % 2 ? 12 : -12, duration: 2.2 + i * .3, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 2 }));
-
-        // Labels drift slightly with the mouse (desktop only)
-        if (isDesktop()) {
-            hero.addEventListener('mousemove', (e) => {
-                const x = (e.clientX / innerWidth - .5);
-                gsap.to('[data-oval], [data-chip]', { x: x * 30, duration: 1, ease: 'power3' });
-            });
-        }
     }
 
     // ---- Marquee (velocity-reactive)
@@ -396,6 +363,7 @@
 
     // ---- Pillars: pin the section and slide the cards right -> left (getquoti pin-spacer style).
     // Each card's tilt / drop is driven by its distance from the viewport centre, giving the wave.
+    // Desktop only: on phones and tablets the cards are a plain tilted stack / row (see tyg.css).
     $$('[data-pillars]').forEach((row) => {
         const section = row.closest('.tyg-pillars');
         const cards = $$('.tyg-pillar', row);
@@ -404,9 +372,8 @@
             cards.forEach((c) => {
                 const r = c.getBoundingClientRect();
                 const dx = Math.max(-1.2, Math.min(1.2, (r.left + r.width / 2 - vw / 2) / vw));
-                const k = isDesktop() ? 1 : .45; // gentler wave on phones
-                c.style.setProperty('--wr', `${(dx * 26 * k).toFixed(2)}deg`);
-                c.style.setProperty('--wy', `${(dx * dx * 240 * k).toFixed(1)}px`);
+                c.style.setProperty('--wr', `${(dx * 26).toFixed(2)}deg`);
+                c.style.setProperty('--wy', `${(dx * dx * 240).toFixed(1)}px`);
             });
         };
         const endX = () => {
@@ -416,15 +383,18 @@
         const startX = () => innerWidth * .9;
         const travel = () => Math.max(innerHeight * .8, (startX() - endX()) * 1.1);
 
-        ScrollTrigger.create({ trigger: section, start: 'top top', end: () => `+=${travel()}`, pin: true, invalidateOnRefresh: true });
-        gsap.fromTo(row, { x: startX }, {
-            x: endX, ease: 'none',
-            scrollTrigger: {
-                trigger: section, start: 'top bottom', end: () => `+=${innerHeight + travel()}`,
-                scrub: 1, invalidateOnRefresh: true, onUpdate: wave, onRefresh: wave,
-            },
+        gsap.matchMedia().add('(min-width: 901px)', () => {
+            ScrollTrigger.create({ trigger: section, start: 'top top', end: () => `+=${travel()}`, pin: true, invalidateOnRefresh: true });
+            gsap.fromTo(row, { x: startX }, {
+                x: endX, ease: 'none',
+                scrollTrigger: {
+                    trigger: section, start: 'top bottom', end: () => `+=${innerHeight + travel()}`,
+                    scrub: 1, invalidateOnRefresh: true, onUpdate: wave, onRefresh: wave,
+                },
+            });
+            wave();
+            return () => cards.forEach((c) => { c.style.removeProperty('--wr'); c.style.removeProperty('--wy'); });
         });
-        wave();
     });
 
     // ---- Powering: decorative motion
@@ -497,7 +467,7 @@
                 const rows = {};
                 batch.forEach((c) => { (rows[c.offsetTop] = rows[c.offsetTop] || []).push(c); });
                 Object.keys(rows).map(Number).sort((a, b) => a - b).forEach((top, r) => {
-                    gsap.from(rows[top], { y: 70, opacity: 0, duration: 1, delay: r * .12, ease: 'expo.out' });
+                    gsap.fromTo(rows[top], { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 1, delay: r * .12, ease: 'expo.out' });
                 });
             },
             once: true,
@@ -527,10 +497,10 @@
     $$('.tyg-acc__item').forEach((t, i) => gsap.from(t, { y: 30, opacity: 0, duration: .8, delay: (i % 4) * .05, ease: 'power3.out', scrollTrigger: { trigger: t, start: 'top 95%' } }));
 
     // ---- Reviews
-    $$('.tyg-review').forEach((r, i) => gsap.from(r, { x: 120, opacity: 0, duration: 1.1, delay: i * .08, ease: 'expo.out', scrollTrigger: { trigger: '.tyg-reviews', start: 'top 70%' } }));
+    $$('.tyg-review').forEach((r, i) => gsap.fromTo(r, { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: 1.1, delay: i * .08, ease: 'expo.out', scrollTrigger: { trigger: '.tyg-reviews', start: 'top 70%' } }));
 
     // ---- Footer
-    gsap.from('.tyg-footer__logo', { scale: 0, rotate: -30, duration: 1, ease: 'back.out(2)', scrollTrigger: { trigger: '.tyg-footer', start: 'top 90%' } });
+    gsap.fromTo('.tyg-footer__logo', { scale: 0, rotate: -30 }, { scale: 1, rotate: 0, duration: 1, ease: 'back.out(2)', scrollTrigger: { trigger: '.tyg-footer', start: 'top 90%' } });
     gsap.from('.tyg-footer__cols > div', { y: 40, opacity: 0, duration: .9, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.tyg-footer__cols', start: 'top 95%' } });
 
 
