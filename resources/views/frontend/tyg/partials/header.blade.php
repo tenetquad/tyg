@@ -16,6 +16,7 @@
                 </div>
             </li>
             <li><a href="{{ url('/case-studies') }}">Our Work</a></li>
+            <li><a href="{{ route('tyg.about') }}" class="{{ request()->routeIs('tyg.about') ? 'is-active' : '' }}">About</a></li>
         </ul>
 
         <div class="tyg-nav__icons">
@@ -42,6 +43,7 @@
         <a href="{{ route('tyg.branding-services') }}" class="{{ request()->routeIs('tyg.branding-services') ? 'is-active' : '' }}">Branding Services</a>
         <a href="{{ route('tyg.development-services') }}" class="{{ request()->routeIs('tyg.development-services') ? 'is-active' : '' }}">Development Services</a>
         <a href="{{ url('/case-studies') }}">Our Work</a>
+        <a href="{{ route('tyg.about') }}" class="{{ request()->routeIs('tyg.about') ? 'is-active' : '' }}">About Us</a>
         <a href="{{ auth()->check() ? route('user.dashboard') : route('login') }}">{{ auth()->check() ? 'Dashboard' : 'Login' }}</a>
         <a href="{{ url('/contact') }}" class="tyg-btn tyg-btn--red">Let’s Talk</a>
     </div>

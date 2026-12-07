@@ -818,8 +818,438 @@ em .tyg-word { padding-inline: .08em .16em; margin-inline: -.08em -.16em; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+/* ---------- About Us ---------- */
+.page-about .tyg-hero__copy { top: calc(230 * var(--u)); }
+.page-about .tyg-hero__title { max-width: calc(1120 * var(--u)); margin-inline: auto; }
+.page-about .tyg-hero__cta { top: calc(316 * var(--u)); }
+.page-about .tyg-hero__rotator em { text-transform: none; } /* "That’s TYG", not "THAT’S TYG" */
+
+.tyg-about-story {
+    position: relative;
+    overflow: hidden;
+    padding: 118px 0 130px;
+}
+.tyg-about-story__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(280px, .75fr);
+    gap: 90px;
+    align-items: center;
+}
+.tyg-about-story__copy { max-width: 760px; }
+.tyg-about-story__copy .tyg-lead {
+    max-width: 680px;
+    margin: 34px 0 0;
+    font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+    line-height: 1.75;
+}
+.tyg-about-story__art {
+    position: relative;
+    min-height: 440px;
+}
+.tyg-about-story__shape {
+    position: absolute;
+    inset: 20px 0 20px 40px;
+    border: 2px solid var(--ink);
+    border-radius: 46% 54% 58% 42% / 44% 38% 62% 56%;
+    background: var(--pink);
+    transform: rotate(4deg);
+}
+.tyg-about-story__art img {
+    position: absolute;
+    z-index: 2;
+    left: 8%;
+    bottom: 0;
+    height: 104%;
+    max-width: none;
+    filter: drop-shadow(0 20px 24px rgba(33,31,40,.18));
+}
+.tyg-about-story__stamp {
+    position: absolute;
+    z-index: 3;
+    right: 0;
+    top: 18px;
+    width: 116px;
+    height: 116px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    background: var(--green);
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: 900;
+    line-height: 1;
+    text-align: center;
+    transform: rotate(8deg);
+}
+
+.tyg-about-values {
+    position: relative;
+    overflow: hidden;
+    background: var(--grey);
+    padding: 110px 0 120px;
+}
+.tyg-about-values__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 60px;
+}
+.tyg-about-value {
+    min-height: 330px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38px 34px;
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: 6px 6px 0 var(--ink);
+    transition: transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+.tyg-about-value:nth-child(1) { background: var(--green); transform: rotate(-2deg); }
+.tyg-about-value:nth-child(2) { background: var(--cream); transform: translateY(28px); }
+.tyg-about-value:nth-child(3) { background: var(--pink); transform: rotate(2deg); }
+.tyg-about-value:hover { transform: translateY(-8px) rotate(0); box-shadow: 10px 12px 0 var(--ink); }
+.tyg-about-value__no {
+    font-family: var(--serif);
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--red);
+}
+.tyg-about-value h3 {
+    margin: 32px 0 14px;
+    font-family: var(--display);
+    font-size: clamp(1.35rem, 2vw, 2rem);
+    line-height: 1.05;
+    text-transform: uppercase;
+}
+.tyg-about-value p { max-width: 360px; font-size: 1.02rem; }
+
+.tyg-about-stats {
+    background: var(--pink);
+    border-block: 2px solid var(--ink);
+}
+.tyg-about-stats__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+.tyg-about-stat {
+    min-height: 190px;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    text-align: center;
+    border-right: 1.5px solid rgba(33,31,40,.55);
+}
+.tyg-about-stat:last-child { border-right: 0; }
+.tyg-about-stat strong {
+    font-family: var(--display);
+    font-size: clamp(2.4rem, 5vw, 4.8rem);
+    line-height: 1;
+}
+.tyg-about-stat span {
+    margin-top: 12px;
+    max-width: 180px;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.tyg-about-journey {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 120px 0;
+}
+.tyg-about-journey__grid {
+    display: grid;
+    grid-template-columns: .75fr 1.25fr;
+    gap: 90px;
+    align-items: start;
+}
+.tyg-about-journey__intro { position: sticky; top: 140px; }
+.tyg-about-journey__intro p {
+    max-width: 390px;
+    margin: 28px 0 34px;
+    color: rgba(253,245,234,.78);
+    font-size: 1.08rem;
+}
+.tyg-about-steps {
+    border-top: 1px solid rgba(253,245,234,.38);
+}
+.tyg-about-step {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 28px;
+    padding: 34px 0;
+    border-bottom: 1px solid rgba(253,245,234,.38);
+}
+.tyg-about-step__year {
+    color: var(--red-2);
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-style: italic;
+}
+.tyg-about-step h3 {
+    font-family: var(--display);
+    font-size: 1.35rem;
+    text-transform: uppercase;
+}
+.tyg-about-step p {
+    margin-top: 10px;
+    color: rgba(253,245,234,.72);
+}
+
+.tyg-about-cta {
+    background: var(--green);
+    padding: 110px 0;
+    text-align: center;
+}
+.tyg-about-cta p {
+    max-width: 700px;
+    margin: 28px auto 38px;
+    font-size: 1.15rem;
+}
+.tyg-about-cta__actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+    .page-about .tyg-hero__copy { top: auto; }
+    .page-about .tyg-hero__cta { top: auto; }
+    .tyg-about-story { padding: 80px 0 70px; }
+    .tyg-about-story__grid { grid-template-columns: 1fr; gap: 36px; }
+    .tyg-about-story__art { min-height: 360px; max-width: 420px; width: 100%; margin-inline: auto; }
+    .tyg-about-story__shape { left: 18px; }
+    .tyg-about-story__stamp { width: 92px; height: 92px; font-size: .86rem; }
+    .tyg-about-values { padding: 80px 0 90px; }
+    .tyg-about-values__grid { grid-template-columns: 1fr; gap: 18px; margin-top: 38px; }
+    .tyg-about-value { min-height: 250px; padding: 28px 24px; }
+    .tyg-about-value:nth-child(n) { transform: none; }
+    .tyg-about-stats__grid { grid-template-columns: repeat(2, 1fr); }
+    .tyg-about-stat { min-height: 150px; border-bottom: 1.5px solid rgba(33,31,40,.55); }
+    .tyg-about-stat:nth-child(2) { border-right: 0; }
+    .tyg-about-stat:nth-child(3), .tyg-about-stat:nth-child(4) { border-bottom: 0; }
+    .tyg-about-journey { padding: 80px 0; }
+    .tyg-about-journey__grid { grid-template-columns: 1fr; gap: 44px; }
+    .tyg-about-journey__intro { position: static; }
+    .tyg-about-step { grid-template-columns: 68px 1fr; gap: 18px; }
+    .tyg-about-cta { padding: 80px 0; }
+}
+
 /* translate is animated separately from the fan transform on entry */
 .tyg-fan { position: relative; }
 .tyg-fan__card { translate: 0px 0px; }
 @media (max-width: 900px) { .tyg-process__mpath path { stroke-width: 14; } }
+
+/* ---------- About Us: Figma node 1025-715 ---------- */
+.tyg-btn--light { --bg: #fff; --fg: var(--ink); }
+
+/* shared torn / deckled edge for the founder photos */
+.page-about {
+    --deckle: polygon(.5% 1%, 6% 0, 13% 1.2%, 21% .2%, 30% 1%, 39% 0, 48% 1.1%, 57% .2%, 66% 1%, 75% 0, 84% 1.2%, 92% .3%, 99.5% 1%,
+        100% 9%, 99% 18%, 100% 28%, 99.2% 38%, 100% 48%, 99% 58%, 100% 68%, 99.2% 78%, 100% 88%, 99.4% 99%,
+        92% 100%, 84% 98.8%, 75% 100%, 66% 99%, 57% 100%, 48% 98.9%, 39% 100%, 30% 99%, 21% 100%, 13% 98.8%, 6% 100%, .4% 99%,
+        0 88%, 1% 78%, 0 68%, .9% 58%, 0 48%, 1% 38%, 0 28%, .8% 18%, 0 9%);
+}
+
+/* ---------- A common observation ---------- */
+.about-observation { background: var(--grey); padding: 110px 0 100px; }
+.about-observation__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(36px, 3.9vw, 56px); align-items: center; }
+.about-observation__visual { position: relative; padding: 0 0 clamp(40px, 4.2vw, 60px); }
+/* Figma: a straight 8:5 photo with a heavy ink outline and a soft drop shadow */
+.about-observation__visual > img {
+    width: 100%; aspect-ratio: 8 / 5; object-fit: cover;
+    border: 2.5px solid var(--ink); border-radius: 16px;
+    box-shadow: 8px 12px 26px rgba(33, 31, 40, .16);
+}
+.about-observation__tag {
+    position: absolute; right: 4.5%; bottom: 0; display: grid; gap: 1px;
+    padding: 18px 62px 18px 24px; background: var(--green);
+    border: 2.5px solid var(--ink); border-radius: 12px; box-shadow: 5px 5px 0 var(--ink);
+    font-family: var(--display); font-weight: 900; font-size: clamp(17px, 1.8vw, 26px); line-height: 1.2;
+    transform: rotate(2deg);
+}
+.about-observation__tag span:last-child { color: var(--red); }
+.about-observation__tag svg { position: absolute; right: 18px; top: 18px; width: 32px; height: 32px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.about-observation__copy .tyg-display { font-size: clamp(2.4rem, 4.6vw, 4.3rem); line-height: .93; }
+.about-observation__story { max-width: 620px; margin-top: 24px; font-size: 16px; line-height: 1.7; color: #3a3640; }
+.about-observation__question {
+    max-width: 540px; margin: 28px 0 0; padding: 15px 26px;
+    background: var(--cream); border: 2px solid var(--red); border-radius: 12px; box-shadow: 4px 4px 0 rgba(185, 52, 43, .2);
+}
+.about-observation__question p { font-family: var(--serif); font-style: italic; font-size: clamp(1.5rem, 1.8vw, 1.75rem); line-height: 1.2; color: var(--red); }
+.about-observation__answer {
+    margin-top: 28px; padding-left: 16px; border-left: 3px solid var(--red);
+    font-family: var(--serif); font-size: 20px; line-height: 1.35;
+}
+
+/* ---------- Founder profiles ---------- */
+.about-saurav { background: var(--ink); }
+.about-kajol { background: var(--cream); }
+.about-profile { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 80px; padding-block: 70px; min-height: 600px; }
+.about-profile--flip { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+.about-profile__photo { justify-self: center; width: min(100%, 440px); filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .3)); }
+.about-frame { padding: 14px; background: #f3e4c4; clip-path: var(--deckle); }
+.about-frame img { width: 100%; aspect-ratio: 1 / 1.08; object-fit: cover; }
+.about-profile__eyebrow { margin-bottom: 14px; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: var(--red); }
+.about-saurav .about-profile__eyebrow { color: var(--red-2); }
+/* Figma sets the founder names smaller than the page display headings so both names stay on one line */
+.about-profile .tyg-display { font-size: clamp(2.2rem, 4.15vw, 4rem); }
+/* Figma: the surname is the same display face in red, not the serif italic used elsewhere */
+.about-profile__name em { font-family: var(--display); font-style: normal; font-weight: 900; text-transform: uppercase; letter-spacing: -.02em; }
+.about-profile h3 { max-width: 640px; margin: 22px 0 20px; font-family: var(--display); font-weight: 800; font-size: clamp(.95rem, 1.3vw, 1.2rem); line-height: 1.25; }
+.about-profile__copy > p:not(.about-profile__eyebrow) { max-width: 640px; margin-top: 12px; font-size: 14px; line-height: 1.7; color: #4e4953; }
+.about-saurav .about-profile__copy > p:not(.about-profile__eyebrow) { color: rgba(253, 245, 234, .82); }
+
+/* ---------- Better together ---------- */
+.about-together { padding: 100px 0 118px; overflow: hidden; }
+.about-together__lead { max-width: 660px; margin: 20px auto 0; text-align: center; font-size: 16px; line-height: 1.65; color: rgba(253, 245, 234, .82); }
+.about-together__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(36px, 3.9vw, 56px); align-items: center; margin-top: 74px; }
+.about-together__copy h3 { max-width: 560px; font-family: var(--display); font-weight: 800; font-size: clamp(1.15rem, 1.75vw, 1.6rem); line-height: 1.15; }
+.about-together__quote { max-width: 500px; margin-top: 20px; font-size: 16px; line-height: 1.65; color: rgba(253, 245, 234, .82); }
+.about-together__cards { display: flex; align-items: center; gap: 14px; margin-top: 40px; }
+.about-together__card { flex: 1; min-height: clamp(104px, 8.6vw, 126px); display: grid; align-content: end; gap: 6px; padding: 18px 20px; border: 2px solid var(--ink); border-radius: 9px; color: var(--ink); font-size: 15px; line-height: 1.35; box-shadow: 0 14px 22px -16px rgba(0, 0, 0, .65); }
+.about-together__card b { font-family: var(--display); font-weight: 800; font-size: 11px; letter-spacing: .07em; color: var(--red); }
+.about-together__card--pink { background: var(--pink); transform: rotate(-2deg); }
+.about-together__card--green { background: var(--green); transform: rotate(2deg); }
+.about-together__plus { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--red); color: #fff; font-style: normal; font-weight: 700; box-shadow: 0 0 0 5px rgba(253, 245, 234, .1); }
+/* Figma: the pair photo keeps its own crop, framed in a red rounded rectangle */
+.about-together__photo img { width: 100%; height: auto; border: 3px solid var(--red); border-radius: 16px; background-color: #fff; }
+
+/* ---------- What drive us (the home page card fan) ---------- */
+.about-drives { padding: 90px 0 0; overflow: hidden; }
+.about-drives .tyg-display { font-size: clamp(3.2rem, 7vw, 6.6rem); line-height: .92; }
+.about-drives .tyg-display em { display: block; font-size: .9em; }
+.about-drives__fan { margin-top: 60px; padding: 40px 0 100px; }
+.about-drive {
+    width: clamp(212px, 16.2vw, 245px); min-height: clamp(180px, 14.4vw, 212px); margin: 0 -10px;
+    display: grid; align-content: center; justify-items: center; gap: 14px;
+    padding: 26px 22px; text-align: center; border-radius: 14px;
+    background: #fdf8f1; box-shadow: 0 30px 44px -26px rgba(33, 31, 40, .55);
+}
+.about-drive h3 { font-family: var(--display); font-weight: 800; font-size: clamp(1rem, 1.4vw, 1.35rem); letter-spacing: .03em; line-height: 1.1; }
+.about-drive p { max-width: 175px; font-size: clamp(.9rem, 1.22vw, 1.18rem); font-weight: 500; line-height: 1.45; }
+.about-drive.is-red { background: var(--red); border: 2px solid #fff; color: #fff; }
+
+/* ---------- Final CTA ---------- */
+.about-cta .tyg-display em { text-transform: none; }
+.about-cta .tyg-cta__text { margin: 24px 0 34px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .about-observation { padding: 70px 0; }
+    .about-observation__grid { grid-template-columns: 1fr; gap: 40px; }
+    .about-observation__visual { padding-bottom: 44px; }
+    .about-observation__tag { right: 2%; padding: 14px 52px 14px 18px; border-radius: 10px; box-shadow: 4px 4px 0 var(--ink); }
+    .about-observation__tag svg { right: 12px; top: 12px; width: 26px; height: 26px; }
+
+    .about-profile, .about-profile--flip { grid-template-columns: 1fr; gap: 36px; min-height: 0; padding-block: 56px; }
+    .about-profile__photo { width: min(100%, 360px); }
+    .about-profile--flip .about-profile__copy { order: 1; }
+    .about-profile--flip .about-profile__photo { order: 2; }
+
+    .about-together { padding: 70px 0 80px; }
+    .about-together__grid { grid-template-columns: 1fr; gap: 40px; margin-top: 44px; }
+    .about-together__cards { flex-wrap: wrap; justify-content: center; }
+    .about-together__card { flex: 1 1 100%; }
+    .about-together__plus { margin-block: -6px; }
+
+    .about-drives { padding: 70px 0 0; }
+    .about-drives__fan { margin-top: 34px; padding: 30px 0 70px; }
+    .about-drive { width: 66vw; min-height: 220px; margin: 0 -10vw; padding: 30px 26px; }
+    .about-drive h3 { font-size: 1.1rem; }
+    .about-drive p { font-size: 1rem; max-width: 210px; }
+}
 @media (min-width: 901px) { .tyg-pillar { width: clamp(260px, 27vw, 400px); } }
+
+/* ---------- Contact Us (Figma node 1106-1169) ---------- */
+/* Banner: the shared 1440 x 800 frame, without the trust row and logo strip. */
+.page-contact .tyg-hero__title { max-width: calc(1200 * var(--u)); margin-inline: auto; }
+.page-contact .tyg-hero__rotator em { text-transform: none; } /* "Together." keeps its title case */
+
+/* Three ways to reach us, sitting right under the banner (Figma: 430 x 210 cards on cream) */
+.tyg-hello { margin-top: calc(-22 * 100vw / 1440); padding: 0 0 clamp(80px, 13.5vw, 200px); }
+.tyg-hello__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 27px; }
+.tyg-hello__card {
+    --r: -.5deg;
+    min-height: clamp(190px, 14.6vw, 210px);
+    display: grid; align-content: center; justify-items: center; gap: 12px;
+    padding: 26px 24px 28px; text-align: center;
+    background: var(--cream); border: 2px solid var(--ink); border-radius: 12px;
+    box-shadow: 4px 4px 0 var(--ink); rotate: var(--r);
+    transition: box-shadow .45s var(--ease), border-color .3s;
+}
+.tyg-hello__card--green { background: var(--green); --r: -1.2deg; }
+.tyg-hello__card--pink { background: var(--pink); --r: .9deg; }
+.tyg-hello__card:hover { box-shadow: 7px 9px 0 var(--ink); }
+.tyg-hello__icon { width: 58px; height: 46px; display: block; color: var(--ink); }
+.tyg-hello__icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tyg-hello__card small { margin-top: 2px; font-size: clamp(1rem, 1.55vw, 1.35rem); font-weight: 500; line-height: 1; color: #2b2833; }
+.tyg-hello__card strong { font-family: var(--display); font-weight: 800; font-size: clamp(1.05rem, 1.75vw, 1.6rem); line-height: 1.15; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.tyg-hello__card a { transition: color .3s; }
+.tyg-hello__card a:hover { color: var(--red); }
+
+/* Project form: dark band, copy left, white card right */
+.tyg-touch { padding: clamp(64px, 5.7vw, 82px) 0 clamp(72px, 7.5vw, 108px); }
+.tyg-touch__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 742px); gap: 32px; align-items: start; }
+.tyg-touch__copy .tyg-display { font-size: clamp(2.5rem, 5.8vw, 5.2rem); line-height: .88; }
+.tyg-touch__copy p { max-width: 500px; margin-top: clamp(26px, 2.8vw, 40px); font-size: clamp(1rem, 1.65vw, 1.45rem); line-height: 1.7; color: rgba(253,245,234,.86); }
+.tyg-touch__list { display: grid; gap: 12px; margin: clamp(24px, 2.4vw, 34px) 0 0; padding: 0; list-style: none; font-size: clamp(.9rem, 1.15vw, 1.05rem); color: rgba(253,245,234,.92); }
+.tyg-touch__list li { display: flex; align-items: center; gap: 12px; }
+.tyg-touch__list li::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--red-2); }
+
+.tyg-form { padding: clamp(26px, 2.6vw, 38px) clamp(22px, 2.8vw, 40px) clamp(24px, 2.4vw, 34px); background: #fffdf8; border: 1px solid var(--red); border-radius: 16px; }
+.tyg-form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 26px; }
+.tyg-field { display: grid; gap: 9px; }
+.tyg-field--wide { grid-column: 1 / -1; }
+.tyg-field label { font-family: var(--body); font-size: .94rem; font-weight: 600; color: var(--ink); }
+.tyg-field :is(input:not([type="checkbox"]), select, textarea) {
+    width: 100%; padding: 13px 16px; border: 1px solid rgba(33,31,40,.14); border-radius: 9px;
+    background: #fdf6ea; font: 500 .92rem var(--body); color: var(--ink); outline: none;
+    transition: border-color .3s, background .3s;
+}
+.tyg-field :is(input:not([type="checkbox"]), select, textarea):focus { border-color: var(--red); background: #fff; }
+.tyg-field :is(input, textarea)::placeholder { color: #a8a29d; }
+.tyg-field textarea { min-height: 148px; resize: vertical; line-height: 1.6; }
+.tyg-field select {
+    appearance: none; padding-right: 44px; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23211f28' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 16px center;
+}
+.tyg-form__submit { width: 100%; margin-top: 24px; padding: 15px; border-radius: 999px; font-size: .95rem; font-weight: 600; }
+/* the dark chrome gives buttons cream borders and shadows; this one stays flat red like the frame */
+.tyg-touch .tyg-form__submit { border-color: var(--red); box-shadow: none; }
+.tyg-touch .tyg-form__submit:hover { box-shadow: 0 16px 26px -14px rgba(185,52,43,.75); }
+.tyg-form__flash { margin: 0 0 22px; padding: 13px 16px; border: 1px solid rgba(33,31,40,.14); border-radius: 9px; background: var(--green); font-size: .85rem; font-weight: 600; line-height: 1.5; }
+.tyg-form__flash.is-err { background: var(--pink); }
+.tyg-form__errors { display: grid; gap: 4px; margin: 0 0 22px; padding: 13px 16px 13px 32px; border: 1px solid rgba(185,52,43,.55); border-radius: 9px; background: rgba(185,52,43,.06); font-size: .8rem; color: var(--red); }
+
+/* final CTA (same block as the About page) */
+.contact-cta .tyg-display em { text-transform: none; }
+.contact-cta .tyg-cta__text { margin: 24px 0 34px; }
+
+@media (max-width: 900px) {
+    /* Contact: cards stack, the form becomes one column */
+    .page-contact .tyg-hero__title { max-width: none; }
+    .tyg-hello { margin-top: 0; padding: 28px 0 60px; }
+    .tyg-hello__grid { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+    .tyg-hello__card { min-height: 0; padding: 26px 22px; }
+    .tyg-hello__card:nth-child(n) { --r: 0deg; }
+    .tyg-hello__icon { width: 52px; height: 42px; }
+    .tyg-hello__card small { font-size: 1.05rem; }
+    .tyg-hello__card strong { font-size: 1.2rem; }
+    .tyg-touch { padding: 70px 0 78px; }
+    .tyg-touch__grid { grid-template-columns: minmax(0, 1fr); gap: 38px; }
+    .tyg-touch__copy .tyg-display { font-size: clamp(2.3rem, 10vw, 3.2rem); }
+    .tyg-touch__copy p { margin-top: 22px; font-size: 1rem; }
+    .tyg-touch__list { margin-top: 22px; }
+    .tyg-form { padding: 24px 20px 26px; border-radius: 14px; }
+    .tyg-form__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .tyg-field :is(input:not([type="checkbox"]), select, textarea) { font-size: 1rem; min-height: 52px; }
+    .tyg-field textarea { min-height: 140px; }
+    .tyg-form__submit { min-height: 52px; }
+}

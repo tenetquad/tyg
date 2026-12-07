@@ -148,6 +148,8 @@ Route::get('locale-set/{locale}', [LocaleController::class, 'setLocale'])->name(
 // Homepage and Dynamic Pages
 Route::get('/', [FrontendHomeController::class, 'index'])->name('home');
 Route::get('/sitemap.xml', [\App\Http\Controllers\Frontend\SitemapController::class, 'index'])->name('site.sitemap');
+Route::get('/about', [\App\Http\Controllers\Frontend\TygController::class, 'about'])->name('tyg.about');
+Route::get('/contact', [\App\Http\Controllers\Frontend\TygController::class, 'contact'])->name('tyg.contact');
 Route::get('/seo-services', [\App\Http\Controllers\Frontend\TygController::class, 'seoServices'])->name('tyg.seo-services');
 Route::get('/branding-services', [\App\Http\Controllers\Frontend\TygController::class, 'brandingServices'])->name('tyg.branding-services');
 Route::get('/development-services', [\App\Http\Controllers\Frontend\TygController::class, 'developmentServices'])->name('tyg.development-services');
@@ -178,5 +180,5 @@ Route::group(['prefix' => 'service', 'as' => 'service.', 'controller' => Service
     Route::get('{slug}', 'details')->name('details');
 });
 
-// Contact Us Route
+// Contact Us (the GET page is registered above, before the catch-all page route)
 Route::post('contact', [FrontendContactController::class, 'contactUs'])->name('contact.us');

@@ -15,6 +15,16 @@ use Illuminate\Support\Collection;
  */
 class TygController extends Controller
 {
+    public function about()
+    {
+        return view('frontend.tyg.about');
+    }
+
+    public function contact()
+    {
+        return view('frontend.tyg.contact');
+    }
+
     public function seoServices()
     {
         $seoServices = $this->packages(TygSeoServicesSeeder::SLUGS);

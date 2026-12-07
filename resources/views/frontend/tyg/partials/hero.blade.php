@@ -1,6 +1,7 @@
 {{-- Centred banner shared by Home (Figma 808-450), SEO (687-1957), Branding (845-528) and Development (913-541).
      Same artwork everywhere, only the words change.
-     Expects: $lines (string[]), $words (string[] — one is static, several rotate).
+     Expects: $lines (string[]), $words (string[] — one is static, several rotate),
+     and optionally $cta / $ctaUrl (button label + target) and $trust / $marquee (false hides them).
      Positions are Figma pixels on the 1440 × 800 frame (see .tyg-hv in tyg.css). --}}
 <section class="tyg-hero">
     <div class="tyg-hero__visual" aria-hidden="true">
@@ -36,9 +37,10 @@
                 @foreach($words as $word)<em class="{{ $loop->first ? 'is-on' : '' }}">{{ $word }}</em>@endforeach
             </span>
         </h1>
-        <a href="{{ url('/contact') }}" class="tyg-btn tyg-btn--red tyg-hero__cta" data-hero-fade data-magnetic>Let’s Grow Together</a>
+        <a href="{{ $ctaUrl ?? url('/contact') }}" class="tyg-btn tyg-btn--red tyg-hero__cta" data-hero-fade data-magnetic>{{ $cta ?? 'Let’s Grow Together' }}</a>
     </div>
 
+    @if($trust ?? true)
     <div class="tyg-trust" data-hero-fade>
         <div class="tyg-trust__faces">
             @foreach(['t01', 't02', 't03', 't04', 't05'] as $face)
@@ -47,6 +49,9 @@
         </div>
         <p>Trusted by 500+ home<br>service owners</p>
     </div>
+    @endif
 
-    @include('frontend.tyg.partials.sections', ['section' => 'marquee'])
+    @if($marquee ?? true)
+        @include('frontend.tyg.partials.sections', ['section' => 'marquee'])
+    @endif
 </section>

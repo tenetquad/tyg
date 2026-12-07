@@ -217,20 +217,22 @@
         if (!cards.length) return;
         const rot = Number(root.dataset.fanRot) || 4;
         const yStep = Number(root.dataset.fanY) || 26;
-        const mid = Math.floor((cards.length - 1) / 2);
-        let focus = mid, hover = null, timer = null, visible = false;
+        // fractional mid keeps an even number of cards symmetrical (-rot, -rot/2, +rot/2, +rot)
+        const mid = (cards.length - 1) / 2;
+        let focus = Math.floor(mid), hover = null, timer = null, visible = false;
 
         const layout = () => {
             const mobile = !isDesktop();
             const f = mobile ? focus : (hover === null ? mid : hover);
             cards.forEach((c, i) => {
                 const d = i - f, ad = Math.abs(d);
+                const centre = ad < 1; // the centred card (both middle cards when the count is even)
                 c.style.setProperty('--tr', `${Math.max(-2, Math.min(2, d)) * rot}deg`);
                 c.style.setProperty('--ty', `${Math.min(ad, 2) * yStep}px`);
-                c.style.setProperty('--ts', d === 0 ? 1.06 : 1 - Math.min(ad, 2) * .02);
-                c.style.setProperty('--tx', !mobile && hover !== null && d !== 0 ? `${Math.sign(d) * 28}px` : '0px');
-                c.style.zIndex = String(20 - ad * 2);
-                c.classList.toggle('is-focus', d === 0);
+                c.style.setProperty('--ts', centre ? 1.06 : 1 - Math.min(ad, 2) * .02);
+                c.style.setProperty('--tx', !mobile && hover !== null && !centre ? `${Math.sign(d) * 28}px` : '0px');
+                c.style.zIndex = String(Math.round(20 - ad * 2));
+                c.classList.toggle('is-focus', centre);
             });
             if (mobile) {
                 const c = cards[f];
@@ -498,6 +500,25 @@
 
     // ---- Reviews
     $$('.tyg-review').forEach((r, i) => gsap.fromTo(r, { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: 1.1, delay: i * .08, ease: 'expo.out', scrollTrigger: { trigger: '.tyg-reviews', start: 'top 70%' } }));
+
+    // ---- Contact: the three direct lines and the project form
+    $$('[data-hello-cards]').forEach((grid) => {
+        gsap.fromTo($$('.tyg-hello__card', grid), { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: grid, start: 'top 92%' } });
+    });
+    $$('[data-contact-form]').forEach((form) => {
+        gsap.fromTo(form, { y: 110, rotate: 1.6, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, duration: 1.5, ease: 'expo.out', scrollTrigger: { trigger: form, start: 'top 85%' } });
+        gsap.fromTo($$('.tyg-field, .tyg-form__submit', form), { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: .9, stagger: .07, ease: 'power3.out', scrollTrigger: { trigger: form, start: 'top 78%' } });
+    });
+
+    // ---- About: deckled portraits, the folded cards and the drifting photos
+    $$('[data-about-portrait]').forEach((el) => {
+        gsap.fromTo(el, { y: 90, scale: .9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
+        gsap.fromTo($('img', el), { scale: 1.14 }, { scale: 1, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
+    });
+    $$('[data-about-tag]').forEach((el) => gsap.fromTo(el, { scale: .55, rotate: 12, opacity: 0 }, { scale: 1, rotate: 2, opacity: 1, duration: .95, delay: .3, ease: 'back.out(2)', scrollTrigger: { trigger: el, start: 'top 92%' } }));
+    // the observation photo drifts inside its ink frame while the green tag stays put
+    $$('.about-observation__visual > img').forEach((img) => gsap.fromTo(img, { y: 18 }, { y: -18, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true } }));
+    $$('[data-about-drift]').forEach((el) => gsap.fromTo(el, { y: 30 }, { y: -30, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } }));
 
     // ---- Footer
     gsap.fromTo('.tyg-footer__logo', { scale: 0, rotate: -30 }, { scale: 1, rotate: 0, duration: 1, ease: 'back.out(2)', scrollTrigger: { trigger: '.tyg-footer', start: 'top 90%' } });
