@@ -83,17 +83,19 @@
         drawer.classList.toggle('is-empty', items.length === 0);
         $('[data-cart-items]', drawer).innerHTML = items.map((i) => `
             <div class="tyg-cart-item" data-slug="${esc(i.slug)}">
-                <div>
+                <div class="tyg-cart-item__info">
                     <h5>${esc(i.name)}</h5>
                     <div class="tyg-cart-item__price">${money(i.price)} each</div>
                 </div>
                 <div class="tyg-cart-item__line">${money(i.price * i.qty)}</div>
-                <div class="tyg-qty">
-                    <button type="button" data-qty="-1" aria-label="Decrease">−</button>
-                    <span>${i.qty}</span>
-                    <button type="button" data-qty="1" aria-label="Increase">+</button>
+                <div class="tyg-cart-item__actions">
+                    <div class="tyg-qty">
+                        <button type="button" data-qty="-1" aria-label="Decrease">−</button>
+                        <span>${i.qty}</span>
+                        <button type="button" data-qty="1" aria-label="Increase">+</button>
+                    </div>
+                    <button type="button" class="tyg-cart-item__remove" data-remove>Remove</button>
                 </div>
-                <button type="button" class="tyg-cart-item__remove" data-remove>Remove</button>
             </div>`).join('');
         $('[data-cart-total]', drawer).textContent = money(Cart.total());
     }

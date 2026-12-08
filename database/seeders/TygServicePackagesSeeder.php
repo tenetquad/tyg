@@ -17,7 +17,7 @@ class TygServicePackagesSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->seed(TygServicePages::BRANDING_SLUGS, [
+        $this->seed(Services::CATEGORY_BRANDING, TygServicePages::BRANDING_SLUGS, [
             ['Brand Strategy & Positioning', 999, '10–14 business days', [
                 'Brand discovery questionnaire',
                 '3-competitor analysis',
@@ -90,7 +90,7 @@ class TygServicePackagesSeeder extends Seeder
             ]],
         ]);
 
-        $this->seed(TygServicePages::DEVELOPMENT_SLUGS, [
+        $this->seed(Services::CATEGORY_DEVELOPMENT, TygServicePages::DEVELOPMENT_SLUGS, [
             ['Landing Page Design & Development', 99, '7–10 business days', [
                 'Custom landing page',
                 'Responsive design',
@@ -155,13 +155,14 @@ class TygServicePackagesSeeder extends Seeder
         ]);
     }
 
-    private function seed(array $slugs, array $services): void
+    private function seed(string $category, array $slugs, array $services): void
     {
         foreach ($services as $i => [$name, $price, $duration, $bullets]) {
             $list = '<ul>'.collect($bullets)->map(fn ($b) => '<li>'.e($b).'</li>')->implode('').'</ul>';
 
             $service = Services::firstOrNew(['slug' => $slugs[$i]]);
             $service->name = ['en' => $name];
+            $service->category = $category;
             $service->price = $price;
             $service->description = ['en' => $list];
             // Same tagify format the admin panel stores: [{"value":"..."}]

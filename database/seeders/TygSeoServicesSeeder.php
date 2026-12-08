@@ -101,6 +101,7 @@ class TygSeoServicesSeeder extends Seeder
 
             $service = Services::firstOrNew(['slug' => self::SLUGS[$i]]);
             $service->name = ['en' => $name];
+            $service->category = Services::CATEGORY_SEO;
             $service->price = $price;
             $service->description = ['en' => $list];
             // Same tagify format the admin panel stores: [{"value":"..."}]

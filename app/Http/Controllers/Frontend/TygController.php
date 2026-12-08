@@ -2,12 +2,9 @@
 
 namespace App\Http\Controllers\Frontend;
 
-use App\Constants\Status;
 use App\Http\Controllers\Controller;
 use App\Models\Services;
 use App\Support\TygServicePages;
-use Database\Seeders\TygSeoServicesSeeder;
-use Illuminate\Support\Collection;
 
 /**
  * Pages of the TYG marketing frontend. Read-only: ordering still goes
@@ -27,7 +24,7 @@ class TygController extends Controller
 
     public function seoServices()
     {
-        $seoServices = $this->packages(TygSeoServicesSeeder::SLUGS);
+        $seoServices = Services::getByCategory(Services::CATEGORY_SEO);
 
         return view('frontend.tyg.seo-services', compact('seoServices'));
     }
@@ -45,18 +42,8 @@ class TygController extends Controller
     private function servicePage(string $key)
     {
         $page = TygServicePages::get($key);
-        $services = $this->packages($page['slugs']);
+        $services = Services::getByCategory($page['category']);
 
         return view('frontend.tyg.service', compact('page', 'services'));
-    }
-
-    /** Active services for the given slugs, in slug order. */
-    private function packages(array $slugs): Collection
-    {
-        return Services::whereIn('slug', $slugs)
-            ->where('status', Status::ACTIVE)
-            ->get()
-            ->sortBy(fn ($s) => array_search($s->slug, $slugs))
-            ->values();
     }
 }

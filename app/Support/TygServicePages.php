@@ -28,11 +28,11 @@ class TygServicePages
         'saas-website-development',
         'shopify-store-development',
         'wordpress-website-development',
+        'webflow-framer-website-development',
+        'website-redesign',
         'website-ux-ui-audit',
         'website-speed-optimisation',
         'website-maintenance',
-        'api-third-party-integrations',
-        'custom-web-application-development',
     ];
 
     public static function get(string $key): array
@@ -47,6 +47,7 @@ class TygServicePages
     {
         return [
             'key' => 'branding',
+            'category' => 'branding',
             'slugs' => self::BRANDING_SLUGS,
             'title' => 'Branding Services',
             'meta' => 'Brand strategy, naming, logo and visual identity services that make your business instantly recognisable. Productized branding with fixed scope and pricing.',
@@ -84,6 +85,7 @@ class TygServicePages
     {
         return [
             'key' => 'development',
+            'category' => 'development',
             'slugs' => self::DEVELOPMENT_SLUGS,
             'title' => 'Development Services',
             'meta' => 'Fast, conversion-focused websites, stores and web apps engineered to rank, scale and sell. Productized web development with fixed scope and pricing.',

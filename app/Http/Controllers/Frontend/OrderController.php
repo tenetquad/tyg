@@ -25,6 +25,8 @@ class OrderController extends Controller
             if (!isset($order_summary[$s->slug])) {
                 $order_summary[$s->slug] = array(
                     'name' => _tr($s->name),
+                    'category' => $s->category,
+                    'category_label' => $s->categoryLabel() ?? __('Service'),
                     'projects' => array(),
                     'value' => 0,
                     'price' => $s->price

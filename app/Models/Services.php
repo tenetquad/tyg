@@ -12,7 +12,20 @@ class Services extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'slug', 'price', 'light_icon', 'dark_icon', 'cover', 'video_cover', 'video_link', 'faq_content', 'side_content', 'tags', 'description', 'status'];
+    public const CATEGORY_SEO = 'seo';
+
+    public const CATEGORY_BRANDING = 'branding';
+
+    public const CATEGORY_DEVELOPMENT = 'development';
+
+    /** The categories the admin panel offers when creating a service, keyed by the value stored in `category`. */
+    public const CATEGORIES = [
+        self::CATEGORY_SEO => 'SEO Service',
+        self::CATEGORY_BRANDING => 'Branding Service',
+        self::CATEGORY_DEVELOPMENT => 'Development Service',
+    ];
+
+    protected $fillable = ['name', 'slug', 'category', 'price', 'light_icon', 'dark_icon', 'cover', 'video_cover', 'video_link', 'faq_content', 'side_content', 'tags', 'description', 'status'];
 
     // protected $with = ['orders'];
 
@@ -44,7 +57,22 @@ class Services extends Model
 
     public static function getBySlugs($slugs)
     {
-        return self::whereIn('slug', $slugs)->get(['id', 'name', 'price', 'slug']);
+        return self::whereIn('slug', $slugs)->get(['id', 'name', 'price', 'slug', 'category']);
+    }
+
+    /** Human readable label for the stored category value. */
+    public function categoryLabel(): ?string
+    {
+        return self::CATEGORIES[$this->category] ?? null;
+    }
+
+    /** Active services of one category, in the order they were added. */
+    public static function getByCategory($category): Collection
+    {
+        return self::where('category', $category)
+            ->where('status', Status::ACTIVE)
+            ->orderBy('id')
+            ->get();
     }
 
     public function translate($field, $locale = null)
@@ -84,7 +112,7 @@ class Services extends Model
 
         return Cache::rememberForever($cacheKey, function () use ($take) {
             return self::where('status', Status::ACTIVE)
-                ->get(['light_icon', 'dark_icon', 'cover', 'name', 'slug', 'price', 'description'])
+                ->get(['light_icon', 'dark_icon', 'cover', 'name', 'slug', 'category', 'price', 'description'])
                 ->take($take);
         });
     }
@@ -95,7 +123,7 @@ class Services extends Model
 
         return Cache::rememberForever($cacheKey, function () {
             return self::where('status', Status::ACTIVE)
-                ->get(['light_icon', 'dark_icon', 'cover', 'name', 'slug', 'price', 'description']);
+                ->get(['light_icon', 'dark_icon', 'cover', 'name', 'slug', 'category', 'price', 'description']);
         });
     }
 

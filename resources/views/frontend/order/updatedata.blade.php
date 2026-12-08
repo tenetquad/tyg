@@ -21,6 +21,17 @@
         $("#deposit-amount").val(total);
         $("#usd-total").text((total * exchangeRate).toFixed(2));
         $('#deposit-method-select').change();
+        refreshCartState();
+    }
+    // Only the services the user actually added to the cart are listed on this page.
+    function refreshCartState() {
+        let visible = 0;
+        $("#services-list .service-item").each(function() {
+            const qty = parseInt($(this).find(".qty-input").val()) || 0;
+            $(this).toggleClass("d-none", qty <= 0);
+            if (qty > 0) visible++;
+        });
+        $("#cart-empty").toggleClass("d-none", visible > 0);
     }
 
     function renderProjects(serviceId, label, qty, anchor_text = "", target_url = "") {
@@ -93,8 +104,11 @@
 
     $(document).ready(function() {
         for (let o in order_summary) {
-            $("#services-list").find('div[data-id="' + o + '"]').find(".qty-input").val(order_summary[o].value);
-            renderProjects(o, order_summary[o].name, order_summary[o].value);
+            const qty = parseInt(order_summary[o].value) || 0;
+            const item = $("#services-list").find('div[data-id="' + o + '"]');
+            if (!item.length) continue; // service no longer available
+            item.find(".qty-input").val(qty);
+            if (qty > 0) renderProjects(o, order_summary[o].name, qty);
         }
         updateTotal();
         $("#deposit-method-select").val(localStorage.getItem("deposit_method") || "0").change();

@@ -12,22 +12,14 @@
                 <div class="col-md-8">
                     <div class="card p-4 mb-4">
                         <h4 class="text-dark">Services</h4>
-                        <div id="services-list">
+                        <div id="services-list" class="d-flex flex-column gap-2">
                             <!-- Static services -->
                             @forelse($order_summary as $key => $s)
                             <div
-                                class="row align-items-center border-bottom py-2 service-item"
+                                class="row align-items-center border-bottom py-2 service-item d-none"
                                 data-id="{!! $key !!}"
                                 data-price="{!! $s['price'] !!}">
-                                <span class="col-md-6 text-dark">@if(in_array($key, \Database\Seeders\TygSeoServicesSeeder::SLUGS))
-										<b>SEO Services</b>
-									@elseif($s['price']>300)
-										<b>Branded SAAS Links</b>
-									@else
-									<b>SAAS Links</b>
-									@endif
-									<br/>
-									{{ $s["name"] }}</span>
+                                <span class="col-md-6 text-dark"><b>{{ $s['category_label'] }}</b><br/>{{ $s['name'] }}</span>
                                 <div class="col-md-2 qty-box" id="qty-{!! $key !!}">
                                     <button class="btn btn-sm btn-dark minus-btn" type="button">
                                         -
@@ -47,6 +39,12 @@
                             @empty
                             <div>No services found</div>
                             @endforelse
+                        </div>
+
+                        <div id="cart-empty" class="text-center py-5 d-none">
+                            <h5 class="text-dark mb-2">{{ __('Your cart is empty') }}</h5>
+                            <p class="text-muted mb-4">{{ __('Add a service to your cart to continue.') }}</p>
+                            <a href="{{ route('tyg.seo-services') }}#packages" class="btn btn-dark">{{ __('Browse Services') }}</a>
                         </div>
                     </div>
 

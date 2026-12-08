@@ -13,6 +13,9 @@
                 <article class="tyg-pkg {{ $loop->last && $loop->count % 3 === 1 ? 'tyg-pkg--wide' : '' }}" data-pkg>
                     <div class="tyg-pkg__head">
                         <span class="tyg-pkg__no">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}.</span>
+                        @if($service->categoryLabel())
+                            <span class="tyg-pkg__cat">{{ __($service->categoryLabel()) }}</span>
+                        @endif
                         <span class="tyg-pkg__icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24"><path d="M3 6h8M3 11h6M3 16h5"/><circle cx="15.5" cy="12.5" r="4"/><path d="M18.5 15.5L21 18"/></svg>
                         </span>

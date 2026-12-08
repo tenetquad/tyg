@@ -35,7 +35,7 @@ class ServicesController extends Controller
     public function index()
     {
         // Retrieve only required columns to optimize the query
-        $services = Services::select('id', 'slug', 'dark_icon', 'price', 'name', 'status')->get();
+        $services = Services::select('id', 'slug', 'category', 'dark_icon', 'price', 'name', 'status')->get();
 
         return view('backend.services.index', compact('services'));
     }
@@ -45,7 +45,9 @@ class ServicesController extends Controller
      */
     public function create()
     {
-        return view('backend.services.create');
+        $categories = Services::CATEGORIES;
+
+        return view('backend.services.create', compact('categories'));
     }
 
     /**
@@ -80,8 +82,9 @@ class ServicesController extends Controller
     {
 
         $languages = Language::where('status', Status::ACTIVE)->pluck('name', 'code');
+        $categories = Services::CATEGORIES;
 
-        return view('backend.services.edit', compact('service', 'languages'));
+        return view('backend.services.edit', compact('service', 'languages', 'categories'));
     }
 
     /**
