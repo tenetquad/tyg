@@ -22,19 +22,19 @@
                         <div class="mb-3">
                             <label class="form-label">{{ __('First Name') }}</label>
                             <input type="text" name="first_name" class="form-control" placeholder="{{ __('Ex: John') }}"
-                                   autocomplete="off" required>
+                                   autocomplete="off" value="{{ old('first_name') }}" required>
                         </div>
                     </div>
                     <div class="col-sm-4 col-md-6">
                         <div class="mb-3">
                             <label class="form-label">{{ __('Last Name') }}</label>
-                            <input type="text" name="last_name" class="form-control" placeholder="{{ __('Ex: Doe') }}" autocomplete="off" required>
+                            <input type="text" name="last_name" value="{{ old('last_name') }}" class="form-control" placeholder="{{ __('Ex: Doe') }}" autocomplete="off" required>
                         </div>
                     </div>
                 </div>
                 <div class="mb-3">
                     <label class="form-label">{{ __('Email address') }}</label>
-                    <input type="email" name="email" class="form-control" placeholder="{{ __('your@email.com') }}" autocomplete="off" required>
+                    <input type="email" name="email" class="form-control" value="{{ old('email') }}" placeholder="{{ __('your@email.com') }}" autocomplete="off" required>
                 </div>
 
                <div class="row">
