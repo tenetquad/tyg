@@ -43,7 +43,7 @@
                 <svg viewBox="0 0 60 46"><path d="M30 4c8.8 0 16 6.9 16 15.4C46 30 30 42 30 42S14 30 14 19.4C14 10.9 21.2 4 30 4z"/><ellipse cx="30" cy="19" rx="5.6" ry="6.4"/></svg>
             </span>
             <small>Visit Us</small>
-            <strong>Mumbai, India</strong>
+            <strong>Surat, India</strong>
         </div>
     </div>
 </section>

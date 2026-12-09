@@ -373,8 +373,8 @@ em .tyg-word { padding-inline: .08em .16em; margin-inline: -.08em -.16em; }
 .tyg-spark i:nth-child(3) { left: 0; top: 84px; transform: rotate(-30deg); }
 
 /* ---------- Card fan (getquoti-style: hover re-centres the fan; swipe on phones) ---------- */
-.tyg-results { padding: 120px 0 130px; overflow: hidden; }
-.tyg-fan { --fx: 0px; display: flex; justify-content: center; align-items: center; margin-top: 60px; padding: 40px 0 70px; transform: translateX(var(--fx)); transition: transform .7s var(--ease); touch-action: pan-y; }
+.tyg-results { padding: 120px 0 110px; overflow: hidden; }
+.tyg-fan { --fx: 0px; display: flex; justify-content: center; align-items: center; margin-top: 60px; padding: 40px 0 120px; transform: translateX(var(--fx)); transition: transform .7s var(--ease); touch-action: pan-y; }
 .tyg-fan__card {
     --tx: 0px; --ty: 0px; --tr: 0deg; --ts: 1;
     position: relative; flex: 0 0 auto;
@@ -389,11 +389,24 @@ em .tyg-word { padding-inline: .08em .16em; margin-inline: -.08em -.16em; }
     background: #fdf8f1; border-radius: 18px; padding: 26px;
     box-shadow: 0 30px 40px -24px rgba(33,31,40,.4);
 }
-.tyg-results__card img { max-height: 70px; width: auto; max-width: 92%; object-fit: contain; pointer-events: none; }
+.tyg-results__card img { object-fit: contain; pointer-events: none; }
 .tyg-results__card span { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; padding-top: 12px; border-top: 1px solid rgba(33,31,40,.25); text-align: center; }
 .tyg-results__card.is-red { background: var(--red); color: #fff; border: 2px solid #fff; }
 .tyg-results__card.is-red img { filter: brightness(0) invert(1); }
 .tyg-results__card.is-red span { border-color: rgba(255,255,255,.5); }
+/* more than five logos per page: the fan becomes pages of five that slide through */
+.tyg-results__slider { position: relative; }
+.tyg-results__viewport { overflow: hidden; }
+.tyg-results__track { display: flex; will-change: transform; }
+.tyg-results__page { flex: 0 0 100%; overflow: hidden; }
+.tyg-results__ui { display: flex; align-items: center; justify-content: center; gap: 26px; margin-top: -30px; }
+.tyg-results__arrows { display: flex; gap: 12px; }
+/* phones: no pages and no slider — one fan deck holding every logo of the set */
+.tyg-results__mobile { display: none; }
+@media (max-width: 900px) {
+    .tyg-results__slider { display: none; }
+    .tyg-results__mobile { display: block; }
+}
 
 /* ---------- Team ---------- */
 .tyg-team { padding: 90px 0 0; overflow: hidden; }

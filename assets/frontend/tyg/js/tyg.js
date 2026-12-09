@@ -158,9 +158,26 @@
         buildDots();
         dots[0]?.classList.add('is-active');
         restart();
+        return { stop: () => clearInterval(timer) };
     }
     $$('[data-slider="services"]').forEach((r) => slider(r, { auto: 6000 }));
     $$('[data-slider="reviews"]').forEach((r) => slider(r, { auto: 4500, perView: () => (isDesktop() ? 2 : 1) }));
+    // Results logos: pages of five slide on desktop; phones show every logo of the set at once
+    const resultsRoot = $('[data-slider="results"]');
+    let resultsSlider = null;
+    const syncResults = () => {
+        if (!resultsRoot) return;
+        if (isDesktop() && !resultsSlider) {
+            resultsSlider = slider(resultsRoot, { auto: 5200 });
+        } else if (!isDesktop() && resultsSlider) {
+            resultsSlider.stop();
+            resultsSlider = null;
+            const track = $('[data-track]', resultsRoot);
+            if (track) track.style.transform = '';
+        }
+    };
+    syncResults();
+    window.addEventListener('resize', syncResults);
 
     /* ---------------- Tabs (SEO process) ---------------- */
     $$('[data-tabs]').forEach((tabs) => {

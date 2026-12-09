@@ -46,7 +46,7 @@
     ],
 ])
 
-@include('frontend.tyg.partials.sections', ['section' => 'results'])
+@include('frontend.tyg.partials.sections', ['section' => 'results', 'logoSet' => 'seo'])
 
 {{-- ============ CTA ============ --}}
 <section class="tyg-cta tyg-dark">

@@ -36,7 +36,7 @@
     'key' => $page['key'],
 ])
 
-@include('frontend.tyg.partials.sections', ['section' => 'results'])
+@include('frontend.tyg.partials.sections', ['section' => 'results', 'logoSet' => $page['key']])
 
 {{-- ============ CTA ============ --}}
 <section class="tyg-cta tyg-dark">

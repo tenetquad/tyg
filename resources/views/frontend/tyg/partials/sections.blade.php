@@ -17,25 +17,56 @@
 @endif
 
 @if($section === 'results')
-    @php($cards = [
-        ['akash-agro', 'Content / Design / Ebook', -8],
-        ['sciencesoft', 'Backlink / Content', -3],
-        ['hostduplex', 'Content Plan / LinkedIn', 0],
-        ['henkel', 'Content / Ebook', 3],
-        ['aureate', 'Concept & SEO', 7],
+    {{-- Client results, service wise: each page shows its own clients (pass 'logoSet' => 'all' | 'seo' | 'branding' | 'development').
+         Five fit a row; more than five slide through them five at a time. --}}
+    @php($caseSets = [
+        'all' => ['Keka', 'Uniqode', 'Hostinger', 'Aureate', 'Alliance Virtual Offices', 'HiverHQ', 'The QR Code Generator', 'Rocket new','Janasya', 'Aminu', 'The Green Labs', 'MBR','Host duplex', 'AkashAgro', 'BhayaniGroup'],
+        'seo' => ['Keka', 'Uniqode', 'Hostinger', 'Aureate', 'Alliance Virtual Offices', 'HiverHQ', 'The QR Code Generator', 'Rocket new'],
+        'branding' => ['Janasya', 'Aminu', 'The Green Labs', 'MBR'],
+        'development' => ['Host duplex', 'AkashAgro', 'BhayaniGroup'],
     ])
+    @php($cases = $caseSets[$logoSet ?? 'all'] ?? $caseSets['all'])
+    @php($pages = array_chunk($cases, 5))
     <section class="tyg-results">
         <div class="tyg-container tyg-center">
             <h2 class="tyg-display" data-split>Real growth.<br>Real <em>Result</em></h2>
             <p class="tyg-lead" data-reveal>A glimpse of the brands we’ve helped grow <br>with content, SEO, and digital marketing.</p>
         </div>
-        <div class="tyg-fan" data-fan data-fan-rot="4" data-fan-y="26">
-            @foreach($cards as $i => [$logo, $label, $rot])
-                <a href="{{ url('/case-studies') }}" class="tyg-fan__card tyg-results__card {{ $i === 2 ? 'is-red' : '' }}" data-fan-card>
-                    <img src="{{ asset($logoDir.$logo.'.png') }}" alt="{{ ucwords(str_replace('-', ' ', $logo)) }}" loading="lazy">
-                    <span>{{ $label }}</span>
-                </a>
-            @endforeach
+        <div class="tyg-results__slider" @if(count($pages) > 1) data-slider="results" @endif>
+            <div class="tyg-results__viewport">
+                <div class="tyg-results__track" data-track>
+                    @foreach($pages as $group)
+                        <div class="tyg-results__page" data-slide>
+                            <div class="tyg-fan" data-fan data-fan-rot="4" data-fan-y="26">
+                                @foreach($group as $logo)
+                                    <div class="tyg-fan__card tyg-results__card {{ $loop->index === intdiv(count($group), 2) ? 'is-red' : '' }}" data-fan-card>
+                                        <img src="{{ asset('frontend/tyg/logos/logoSet/' . $logo . '.png') }}" alt="{{ ucwords(str_replace('-', ' ', $logo)) }}" loading="lazy">
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+            @if(count($pages) > 1)
+                <div class="tyg-results__ui">
+                    <div class="tyg-dots" data-dots></div>
+                    <div class="tyg-results__arrows">
+                        <button type="button" class="tyg-arrow" data-prev aria-label="Previous"><img src="{{ asset('frontend/tyg/arrow-left.png') }}" alt=""></button>
+                        <button type="button" class="tyg-arrow" data-next aria-label="Next"><img src="{{ asset('frontend/tyg/arrow-right.png') }}" alt=""></button>
+                    </div>
+                </div>
+            @endif
+        </div>
+        {{-- Phones: the old fan, holding every logo of the set in one deck (no pages, no slider) --}}
+        <div class="tyg-results__mobile">
+            <div class="tyg-fan" data-fan data-fan-rot="4" data-fan-y="26">
+                @foreach($cases as $logo)
+                    <div class="tyg-fan__card tyg-results__card {{ $loop->index === intdiv(count($cases), 2) ? 'is-red' : '' }}" data-fan-card>
+                        <img src="{{ asset('frontend/tyg/logos/logoSet/' . $logo . '.png') }}" alt="{{ ucwords(str_replace('-', ' ', $logo)) }}" loading="lazy">
+                    </div>
+                @endforeach
+            </div>
         </div>
     </section>
 @endif

@@ -20,9 +20,7 @@
             <div>
                 <h6>Studio Locations</h6>
                 <ul>
-                    <li><b>Mumbai:</b> Strategy, SEO &amp; content studio</li>
-                    <li><b>London:</b> Brand &amp; design partnerships</li>
-                    <li><b>Berlin:</b> Product &amp; web engineering</li>
+                    <li><b>Surat:</b> SEO, Brand Strategy &amp; Development</li>
                 </ul>
             </div>
             <div>
